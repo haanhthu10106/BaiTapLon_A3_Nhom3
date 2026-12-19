@@ -116,4 +116,98 @@ protected:
       giaChot = mucGia;
   }
 
-  void 
+  void xacNhanNguoiThangDaGiuTien(const string& ma, double mucGia) {
+      maNguoiThang = ma;
+      NguoiThamGia *nguoi = timNguoi(ma);
+      if (nguoi != NULL) tenNguoiThang = nguoi->layTen();
+      giaChot = mucGia;
+      giaiPhongTatCaTienGiu(ma);
+ }
+
+ void ketThucKhongCoNguoiThang(const string& lyDo) {
+     daDong = true;
+     lyDoKetThuc = lyDo;
+     maNguoiThang.clear();
+     tenNguoiThang.clear();
+     giaChot = 0;
+     giaiPhongTatCaTienGiu("");
+     thongBaoMoiNguoi("Phien " + maPhien + " da ket thuc: " + lyDo + ".");
+ }
+
+public:
+    PhienDauGia(const string& ma, const TaiSan& ts, double tran, LuatGia *luat, double san)
+        : maPhien(ma), taiSan(ts), giaHienTai(ts.layGiaKhoiDiem()), giaToiDa(tran), giaSan(san),
+          daDong(false), daThanhToan(false), giaChot(0), luatGia(luat) {}
+    virtual ~PhienDauGia() { delete luatGia; }
+
+    string layMa() const { return maPhien; }
+    string layTenTaiSan() const { return taiSan.layTen(); }
+    double layGiaHienTai() const { return giaHienTai; }
+    bool daKetThuc() const { return daDong; }
+    double layGiaToiDa() const { return giaToiDa; }
+
+    void dangKyTheoDoi(NguoiThamGia *nguoi) {
+        unsigned int i;
+        if (nguoi == NULL) return;
+        if (daDong) {
+            cout << "Phien da dong, khong the dang ky theo doi.\n";
+            return;
+        }
+        for (i = 0; i < danhSachTheoDoi.size(); ++i) {
+            if (danhSachTheoDoi[i] != NULL && danhSachTheoDoi[i]->layMa() == nguoi->layMA()) {
+                cout << "Nguoi mua da dang ky theo doi phien nay.\n";
+                return;
+            }
+        }
+        danhSachTheoDoi.push_back(nguoi);
+        nguoi->capNhat("Ban da dang ky theo doi phien " + maPhien + ".");
+    }
+
+    virtual bool datGia(NguoiThamGia& nguoi, double mucGia) = 0;
+    virtual bool kiemTraKetThuc() const = 0;
+    virtual void dongPhien() = 0;
+    virtual void haGia() {
+        cout << "Phien nay khong ho tro chuc nang ha gia.\n";
+    }
+    virtual string layTenKieu() const = 0;
+
+    virtual void xemDienBien() const {
+        unsigned int i;
+        cout << "\n========== DIEN BIEN PHIEN " << maPhien << "==========\n";
+        if (lichSu.empty()) cout << "Chua co luot tra gia duoc cong bo.\n";
+        for (i = 0; i < lichSu.size(); ++i) {
+            cout << lichSu[i].thuTu << ". " << lichSu[i].tenNguoi << " - "
+                 << dinhDangTien(lichSu[i].mucGia) << " dong - " << lichSu[i].thoiDiem << "\n";
+        }
+    }
+
+    virtual void lapBienBan() const {
+        cout << "\n=============== BIEN BAN PHIEN DAU GIA ===============\n";
+        cout << "Ma phien: " << maPhien
+             << "\nTai san: " << taiSan.layTen()
+             << "\nKieu dau gia: " << layTenKieu()
+             << "\nTrang thai: " << (daDong ? "Da ket thuc" : "Dang dien ra")
+             << "\nThoi diem lap bien ban: " << taoThoiGian()
+             << "\nGia khoi diem: " << dinhDangTien(taiSan.layGiaKhoiDiem()) << " dong"
+             << "\nGia gioi han toi da: " << dinhDangTien(giaToiDa) << " dong"
+             << "\nGia san toi thieu: " << dinhDangTien(giaSan) << " dong"
+             << "\nGia hien tai: " << dingDangTien(giaHienTai) << " dong";
+        if (daDong && !tenNguoiThang.empty()) {
+            cout << "\nNguoi chien thang: " << tenNguoiThang << " (" << maNguoiThang << ")"
+                 << "\nGia trung: " << dinhDangTien(giaChot) << " dong"
+                 << "\nThanh toan: " << (daThanhToan ? "Da thanh toan" : "Chua xac nhan thanh toan");
+        } else if (daDong) {
+            cout << "\nKet qua: Khong co nguoi chien thang"
+                 << "\nLy do: " << lyDoKetThuc;
+        } else {
+            cout << "\nKet qua: Phien chua ket thuc.";
+        }
+        cout << "\nSo nguoi theo doi: " << danhSachTheo Doi.size()
+             << "\nSo luot/ phieu gia: " << lichSu.size()
+             << "\n=======================================================\n";
+    }
+};
+
+// ==============================================================
+// DAU GIA TANG DAN
+// ==============================================================
