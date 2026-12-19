@@ -1,0 +1,119 @@
+class PhienDauGia {
+protected:
+    string maPhien;
+    TaiSan taiSan;
+    double giaHienTai;
+    double giaToiDa;
+    double giaSan;
+    bool daDong;
+    bool daThanhToan;
+    string maNguoiThang;
+    string tenNguoiThang;
+    double giaChot;
+    string lyDoKetThuc;
+    vector<NguoiThamGia*> danhSachTheoDoi;
+    vector<LuotTraGia> lichSu;
+    LuatGia *luatGia;
+    map<string, double> tienDatCho;
+
+    void thongBaoMoiNguoi(const string& noiDung) {
+        unsigned int i;
+        for (i = 0; i < danhSachTheoDoi.size(); ++i) {
+            if (danhSachTheoDoi[i] != NULL) danhSachTheoDoi[i]->capNhat(noiDung);
+        }
+    }
+
+    NguoiThamGia* timNguoi(const string& ma) const {
+        unsigned int i;
+        for (i = 0; i < danhSachTheoDoi.size(); ++i) {
+            if (danhSachTheoDoi[i] != NULL && danhSachTheoDoi[i]->layMa() == ma)
+                return danhSachTheoDoi[i];
+        }
+        return NULL;
+    }
+
+    void ghiNhan(const NguoiThamGia& nguoi, double mucGia) {
+        LuotTraGia luot;
+        luot.maNguoi = nguoi.layMa();
+        luot.tenNguoi = nguoi.layTen();
+        luot.mucGia = mucGia;
+        luot.thoiDiem = taoThoiGian();
+        luot.thuTu = (int)lichSu.size() + 1;
+        lichSu.push_back(luot);
+   }
+
+   bool kiemTraNguoiVaGia(const NguoiThamGia&, double mucGia) const {
+       if (daDong) {
+           cout << "Phien da dong, khong the dat gia.\n";
+           return false;
+       }
+       if (mucGia <= 0) {
+           cout << "Gia dat phai lon hon 0.\n";
+           return false;
+       }
+       if (mucGia > giaToiDa + 0.000001) {
+           cout << "Gia dat vuot qua gioi han toi da cua phien: "
+                << dinhDangTien(giaToiDa) << " dong.\n";
+           return false;
+       }
+       return true;
+  }
+
+  // Dat coc theo tung phien. Neu nguoi mua tang/giam muc dat cua chinh minh,
+  // tien giu cu duoc hoan Lai truoc khi giu muc moi.
+  bool capNhatTienDatCho(NguoiThamGia& nguoi, duoble mucMoi) {
+      double mucCu = 0;
+      map<string, double>::iterator it = tienDatCho.find(nguoi.layMa());
+      if (it != tienDatCho.end()) mucCu = it->second;
+      double tongCoTheDung = nguoi.laySoDu() + mucCu;
+      if (tongCoTheDung + 0.000001 < mucMoi) {
+          cout << "So du kha dung khong du de bao dam muc gia nay.\n";
+          return false;
+      }
+      if (mucCu > 0) nguoi.hoanTien(mucCu);
+      if (!nguoi.giuTien(mucMoi)) {
+          // Truong hop du lieu tai chinh khong dong bo: khoi phuc muc giu cu.
+          if (mucCu > 0) nguoi.giuTien(mucCu);
+          return false;
+      }
+      tienDatCho[nguoi.layMa()] = mucMoi;
+      return true;
+  }
+
+  void giaiPhongTienMotNguoi(const string& ma) {
+      map<string, double>::iterator it = tienDatCho.find(ma);
+      if (it == tienDatCho.end()) return;
+      NguoiThamGia *nguoi = timNguoi(ma);
+      if (nguoi != NULL) nguoi->hoanTien(it->second);
+      tienDatCho.erase(it);
+  }
+  
+  void giaiPhongTatCaTienGiu(const string& maNguoiDuocThanhToan) {
+      ma<string, double>::iterator it = tienDatCho.begin();
+      while (it != tienDatCho.end()) {
+          string ma = it->first;
+          double tien = it->second;
+          NguoiThamGia *nguoi = timNguoi(ma);
+          if (nguoi != NULL) {
+              if (ma == maNguoiDuocThanhToan) {
+                  if (nguoi->thanhToanTienGiu(tien)) daThanhToan = true;
+                  else {
+                      cout << "Loi: khong the thanh toan khoan tien dang giu.\n";
+                      nguoi->hoanTien(tien);
+                  }
+              } else {
+                  nguoi->hoanTien(tien);
+              }
+          }
+          ++it;
+      }
+      tienDatCho.clear();
+  }
+
+  void datNguoiThang(const NguoiThamGia& nguoi, double mucGia) {
+      maNguoiThang = nguoi.layMa();
+      tenNguoiThang = nguoi.layTen();
+      giaChot = mucGia;
+  }
+
+  void 
