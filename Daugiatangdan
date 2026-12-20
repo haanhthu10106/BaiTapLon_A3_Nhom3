@@ -1,0 +1,46 @@
+// DAU GIA TANG DAN
+class DauGiaTang : puplic PhienDauGia {
+protected : 
+    string maNguoiDangDan;
+public :
+    Daugiatang( const string& ma, const Taisan& ts, double tran, Luatgia *luat, double san)
+        : Phiendaugia ( ma, ts, tran, luat, san) {}
+
+    bool datGia(NguoiThamGia& nguoi, double mucGia) {
+        if ( !kiemTraNguoiVaGia(nguoi, mucGia)) return false;
+        double buoc = luatGia -> tinhBuocGia (giaHienTai);
+        double giaToiThieu = giaHienTai + buoc;
+        if (mucGia + 0.000001 < giaToiThieu) {
+            cout << "Gia dat toi thieu phai la" << dinhDangTien(giaToiThieu) << " dong.\n";
+            return false;
+        }
+        if (!capnhatTienDatCho(nguoi, mucGia)) return false;
+        if (!maNguoiDangDan.empty() && maNguoiDangDan != nguoi.layMa())
+            giaiPhongTienMotNguoi (maNguoiDangDan);
+        maNguoiDangDan = nguoi.layMa();
+        giaHienTai = mucGia;
+        ghiNhan(nguoi, mucGia);
+        thongbaoMoiNguoi("Tai san" + taiSan.layTen() + "Co gia moi: " + dinhDangTien(mucGia) + "dong.");
+        return true;
+    }
+
+    bool kiemTraKetThuc() const { return daDong; }
+
+    void dongPhien() {
+        if (daDong ) {
+            cout << "Phien da dong truoc do.\n";
+            return;
+        }
+        if (maNguoiDangDan.empty()) {
+            ketThucKhongCoNguoiThang("Khong co nguoi dat gia hop le");
+        } else {
+            xacNhanNguoiThagDaGiuTien(maNguoiDangDan, giaHienTai );
+            daDong = true;
+            lyDoKetThuc = "Co nguoi dat gia cao nhat";
+            thongBaoMoiNguoi("Phien" + maPhien + " da ket thuc. ");
+        }
+        cout << " da dong phien dau gia tang dan.\n ";
+    }
+
+    string layTenKieu() const { return " Dau gia tang dan "; }
+};
