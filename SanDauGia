@@ -62,5 +62,21 @@ void dongPhien() {
     if (p >= 0) danhSachPhien[p]->xemDienBien)();
 }
 //850–876(My viết)
-
+    void xemDienBien() {
+        if (danhSachPhien.empty()) {
+            cout <<"Chua co phien dau gia.\n";
+            return ;
+        }
+        int p = chonPhien();
+        if (p >= 0) danhSachPhien[p]->haGia();
+    }
+    void lapBienBan() {
+        if (danhSachPhien.empty()) {
+            cout <<"Chua co phien dau gia.\n";
+            return ;
+        }
+        int p = chonPhien();
+        if (p>=0) danhSachPhien[p]->lapBienBan();
+    }
+    
 //877-911(Dũng viết)
