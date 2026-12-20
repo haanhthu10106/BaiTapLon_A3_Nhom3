@@ -8,6 +8,8 @@
 #include <cmath>
 #include <limits>
 
+using namespace std;
+
 int main() {
     cout << "====================================================\n";
     cout << "       CHUONG TRINH MO PHONG DAU GIA TRUC TUYEN\n";
