@@ -1,3 +1,4 @@
+//662–687(Thư viết)
 class SanDauGia {
 private:
     vector<PhienDauGia*> danhSachPhien;
@@ -24,3 +25,14 @@ public:
         for (i = 0; i < danhSachNguoi.size(); ++i) delete danhSachNguoi[i];
     }
     
+//688–708(Long viết)
+
+//709–758(Dũng viết)
+
+//759–820(Long viết)
+
+//821–849(Khánh viết)
+
+//850–876(My viết)
+
+//877-911(Dũng viết)
