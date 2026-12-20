@@ -48,26 +48,3 @@ public :
   }
   string layTenKieu() const { return "Dau gia niem yet co mua ngay";}
 };
-     
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      
