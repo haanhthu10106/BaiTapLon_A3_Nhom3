@@ -46,7 +46,56 @@ if(ma.empty() || ten.empty()) {
     }
 
 //709–758(Dũng viết)
-
+void taoPhien(){
+    string ma, ten;
+    double giaGoc, giaTran, giaSan,giaMua = 0, buoc;
+    double tiLe;
+    int kieu, cach;
+    if (!docDong("Nhap ma phien: ", ma)) return;
+    if (!docDong("Nhap ten tai san: ", ten)) return;
+    if (ma.empty() || ten.empty()) {
+        cout << "Ma phien va ten tai khoan khong duoc de trong.\n";
+        return;
+    }
+    if (maPhienDaTonTai(ma)){
+        cout <<"Ma phien da ton tai.\n";
+        return;
+    }
+    if (!docSoThuc("Nhap gia khoi diem (dong):",1,1.0e15,giaGoc))return;
+    if (!docSoThuc("Nhap gioi han toi da cua phien(dong):", giaGoc, 1.0e15, giaTran)) reurn;
+    TaiSan ts(ma +"_TS", ten, giaGoc);
+    cout <<" \n. Dau gia tang dan\n2. Dau gia niem yet co mua ngay\n3. Dau giakin\n. Dau gia ha gia\n";
+    if (!docSoNguyen("Chon kieu dau gia: ", 1, 4, kieu)) return;
+    giaSan = giaGoc;
+    if (kieu == 4) {
+        if (!docSoThuc("Nhap gia san thap nhat cua phien ha gia: ", 0.01, giaGoc, giaSan)) return;
+    }
+    cout << "\n1. Buoc  gia co dinh\n2. Buoc gia theo phan tram\n";
+    if (!docSoNguyen("Chon cach tinh buoc gia: ", 1, 2, cach)) return;
+    LuatGia *luat = NULL;
+    if (cach == 1) {
+        if (!docSoThuc("Nhap buoc gia co dinh (dong):", 0.01, 1.0e15, buoc)) return;
+        luat = new LuatGiaCoDinh(buoc);
+    } else {
+        if (!docSoThuc("Nhap ty le buoc gia (phan tram):", 0.01, 100, tiLe)) return;
+        luat = new LuatGiaCoDinh(tiLe);
+    }
+    if (kieu == 1) {
+        danhSachPhien.push_back(new DauGiaTang(ma, ts, giaTran, luat, giaSan));
+    } else if (kieu == 2) {
+        if (!docSoThuc("Nhap gia mua ngay: ", giaGoc, giaTran, giaMua)) {
+            delete luat;
+            return;
+        }
+        danhSachPhien.push_back(new DauGiaNiemYet(ma, ts, giaTran, luat, giaMua, giaSan));
+    } else if (kieu == 3) {
+        danhSachPhien.push_back(new DauGiaKin(ma, ts, giaTran, luat, giaSan));
+    } else {
+        danhSachPhien.push_back(new DauGiaHaGia(ma, ts, giaTran, luat, giaSan));
+    }
+    cout << "Tao phien dau gia thanh cong.\n";
+}
+        
 //759–820(Long viết)
 void hienThiPhien() const {
     unsigned int i;
@@ -154,3 +203,46 @@ void dongPhien() {
     }
     
 //877-911(Dũng viết)
+    void chay() {
+        int chon;
+        while (true) {
+            cout <<"\n============= SAN DAU GIA TRUC TUYEN =============\n";
+            cout <<"1. Tao phien dau gia\n";
+            cout <<"2. Dang ky theo doi phien\n";
+            cout <<"3. Dat gia / Chap nhan mua\n";
+            cout <<"4. Dong phien dau gia\n";
+            cout <<"5. Xem dien bien gia\n";
+            cout <<"6. Lap bien ban ket qua\n";
+            cout <<"7. Ha gia (Chi ap dung voi phien ha gia)\n";
+            cout <<"8. Tao tai khoan nguoi mua\n";
+            cout <<"9. Xem danh sach phien va nguoi mua\n";
+            cout <<"0. Thoat chuong trinh\n";
+            if (!docSoNguyen("Nhap lua chon: ", 0, 9, chon)) {
+                cout <<"Ket thuc nhap du lieu. Chuong trinh dung an toan.\n";
+                return;
+            }
+            switch (chon){
+                case 1: taoPhien(); break;
+                case 2: dangKiTheoDoi(); break;
+                case 3: datGia(); break;
+                case 4: dongPhien(); break;
+                case 5: xemDienBien(); break;
+                case 6: lapBienBan(); break;
+                case 7: haGia(); break;
+                case 8: taoNguoiMua(); break;
+                case 9: hienThiPhien(); hienThiNguoiMua();
+                case 0:
+                    cout <<"Cam on ban da su dung chuong trinh.\n";
+                    return;
+            }
+        }
+    }
+};
+int main() {
+    cout <<"====================================================\n";
+    cout <<"      CHUONG TRINH MO PHONG DAU GIA TRUC TUYEN\n";
+    cout << "====================================================\n";
+    SanDauGia san;
+    san. chay();
+    return 0;
+}
