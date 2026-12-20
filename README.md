@@ -16,7 +16,13 @@ public :
       double tienDaGiuCuaNguoiMua = 0;
       map<string, double>:: iterator itGiu = tienDatCho.find(nguoi,layMa());
       if (itGiu != tienDatCho.end()) tienDaGiuCuaNguoiMua = itGiu->second;
+      if (nguoi.laySoDu() + tienDaGiuCuaNguoiMua + 0.000001 < giaMuaNgay) {
         cout << " So du kha dung khong du de mua ngay.\n "
+        return false;
+      }
+      if (tienDaGiuCuaNguoiMua > 0) giaiPhongTienMotNguoi(nguoi.layma());
+      if (!nguoi.thanhToanTrucTiep(giaMuaNgay)) {
+        cout << "Khong the hoan tat thanh toan mua ngay.\n";
         return false;
       }
       if (tienDaGiuCuaNguoiMua > 0) giaiPhongTienMotNguoi(nguoi.layMa())
@@ -35,6 +41,14 @@ public :
     }
     return DauGiaTang::datGia(nguoi, mucGia);
   }
+
+  void lapBienBan() const {
+     DauGiaTang::lapBienBan();
+     cout << " Gia mua ngay: " << dinhdangTien(giaMuaNgay) << dong\n";
+  }
+  string layTenKieu() const { return "Dau gia niem yet co mua ngay";}
+};
+     
 
 
 
