@@ -28,10 +28,84 @@ public:
     }
     
 //688–708(Long viết)
+void taoNguoiMua(){
+    string ma, ten;
+    double soDu;
+    int loai;
+if(!docDong("Nhap ma nguoi mua:", ma)) return;
+if(!docDong("Nhap ten nguoi mua:", ten)) return;
+if(ma.empty() || ten.empty()) {
+    cout << "Ma va ten khong duoc de trong.\n";
+    return;
+    }
+    if(!docSoThuc("Nhap so du ban dau (dong):",0 ,1.0e15, soDu)) return;
+    if(!docSoNguyen("Chon loai (1. Thuong, 2. VIP):", 1, 2, loai)) return;
+    if(loai==1) danhSachNguoi.push_back(new NguoiMua(ma , ten, soDu));
+    else danhSachNguoi.push_back(new NguoiMuaVIP(ma, ten, soDu));
+    cout <<"Da tao tai khoan nguoi mua.\n;
+    }
 
 //709–758(Dũng viết)
 
 //759–820(Long viết)
+void hienThiPhien() const {
+    unsigned int i;
+    cout <<"\n================ DANH SACH PHIEN DAU GIA ================\n";
+    if (danhSachPhien.empty()) {
+        cout << "Chua co phien dau gia.\n";
+        return;
+    }
+    for (i=0; i < danhSachPhien.size(); ++i) {
+        cout << i + 1 << ". Ma: " << danhSachPhien[i]->layMa()
+             << " | Tai san: " << danhSachPhien[i]->layTenTaiSan()
+             << " | Kieu: " << danhSachPhien[i]->layTenKieu()
+             << " | Gia hien tai: << danhDangTien(danhSachPhien[i]->layGiaHienTai())
+             << " | Gia tran: " << dinhDangTien(danhSachPhien[i]->layGiaToiDa())
+             << " | " << (danhSachPhien[i]->daKetThuc() ? "Da dong" : "Dang mo") << "\n";
+     }
+     }
+     void hienThiNguoiMua() const {
+         unsignesd int i;
+         cout << "\n================= DANH SACH NGUOI MUA ================\";
+         if (danhSachPhien.empty()) {
+             cout << "Chua co nguoi mua.\n";
+             return;
+        }
+        for (i=0; i < danhSachNguoi.size(); ++i) {
+            cout << i + 1 << ". " << danhSachNguoi[i]->layMa()
+                 << " - " << danhSachNguoi[i]->layTen()
+                 << " - " << danhSachNguoi[i]->layLoai()
+                 << " - So du kha dung: " << dinhDangTien(danhSachNguoi[i]->laySoDu())
+                 << " dong - Tien dang giu: " << dinhDangTien(danhSachNguoi[i]->layTienDangGiu())
+                 << " dong\n";
+             }
+        }
+        int chonPhien() const {
+             int chon;
+             hienThiPhien();
+             if (danhSachPhien.empty()) return -1;
+             if (!docSoNguyen("Chon so thu tu nguoi mua: ", 1, (int)danhSachNguoi.size(), chon)) return -1;
+             return chon - 1;
+        }
+        int chonNguoiMua() const {
+            int chon;
+            hienThiNguoiMua();
+            if (danhSachNguoi.empty()) return -1;
+            if (!docSoNguyen("Chon so thu tu nguoi mua: ", 1, (int)danhSachNguoi.size(), chon)) return -1;
+            return chon - 1;
+        }
+        void dangKyTheoDoi() {
+            if (danhSachPhien.empty() || danhSachNguoi.empty()) {
+                cout << "Can tao phien va nguoi mua truoc.\n;
+                return;
+        }
+        int p = chonPhien();
+        if (p < 0) return;
+        int n = chonNguoiMua();
+        if (n<0) return;
+        danhSachPhien[p]->dangKytheoDoi(danhSachNguoi[n]);
+        }
+
 
 //821–849(Khánh viết)
     void datGia() {
