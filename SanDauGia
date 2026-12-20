@@ -1,0 +1,26 @@
+class SanDauGia {
+private:
+    vector<PhienDauGia*> danhSachPhien;
+    vector<NguoiThamGia*> danhSachNguoi;
+
+    NguoiThamGia* timNguoiTheoMa(const string& ma) const {
+        unsigned int i;
+        for (i = 0; i < danhSachNguoi.size(); ++i)
+            if (danhSachNguoi[i]->layMa() == ma) return danhSachNguoi[i];
+        return NULL;
+    }
+
+    bool maPhienDaTonTai(const string& ma) const {
+        unsigned int i;
+        for (i = 0; i < danhSachPhien.size(); ++i)
+            if (danhSachPhien[i]->layMa() == ma) return true;
+        return false;
+    }
+
+public:
+    ~SanDauGia() {
+        unsigned int i;
+        for (i = 0; i < danhSachPhien.size(); ++i) delete danhSachPhien[i];
+        for (i = 0; i < danhSachNguoi.size(); ++i) delete danhSachNguoi[i];
+    }
+    
