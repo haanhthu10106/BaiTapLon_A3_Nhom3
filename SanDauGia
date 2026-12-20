@@ -32,7 +32,33 @@ public:
 //759–820(Long viết)
 
 //821–849(Khánh viết)
+    void datGia() {
+    double gia;
+    if (danhSachPhien.empty() || danhSachNguoi.empty()) {
+        cout << "Can tao phien va nguoi mua truoc.\n";
+        return;
+    }
+    int p = chonPhien();
+    if (p < 0) return;
+    if (danhSachPhien[p]->daKetThuc() {
+        cout << " Phien da dong, khong the dat gia.\n";
+        return;
+    }
+    int n = chonNguoiMua();
+    if ( n < 0) return;
+    danhSachPhien[p]->dangKyTheoDoi(danhSachNguoi[n]);
+    if (!docSoThuc("Nhap muc gia muon dat/chap nhan:", 0.01, 1.0e15, gia)) return;
+    danhSachPhien[p]->datGia(*danhSachNguoi[n], gia);
+}
 
+void dongPhien() { 
+    if (danhSachPhien.empty()) {
+        cout << "Chua co phien dau gia.\n";
+        return;
+    }
+    int p = chonPhien();
+    if (p >= 0) danhSachPhien[p]->xemDienBien)();
+}
 //850–876(My viết)
 
 //877-911(Dũng viết)
