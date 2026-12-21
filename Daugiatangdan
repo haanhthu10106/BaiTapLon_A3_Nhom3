@@ -1,4 +1,7 @@
+// ============================================================
 // DAU GIA TANG DAN
+// ============================================================
+
 class DauGiaTang : puplic PhienDauGia {
 protected : 
     string maNguoiDangDan;
